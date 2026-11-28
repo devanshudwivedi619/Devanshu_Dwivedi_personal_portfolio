@@ -1,0 +1,109 @@
+[
+  {
+    "id": "001",
+    "title": "Business Intelligence Sales Dashboard",
+    "category": "Advanced Excel",
+    "tools": [
+      "Advanced Excel",
+      "Pivot Tables",
+      "Pivot Charts",
+      "Slicers"
+    ],
+    "summary": "Interactive Excel dashboard analyzing sales performance across 2018–2021.",
+    "details": [
+      "Tracked sales, costs, profits and transaction trends across product categories, regions, shipping costs and sales platforms."
+    ],
+    "repo": "https://github.com/devanshudwivedi619/Business-Intelligence-Dashboard",
+    "preview": "https://raw.githubusercontent.com/devanshudwivedi619/Business-Intelligence-Dashboard/main/dashboard_preview.png",
+    "evidence": [
+      "dashboard_preview.png",
+      "complete Dashboard.xlsx",
+      "SalesData2018.xlsx",
+      "SalesData2019.xlsx",
+      "SalesData2020.xlsx",
+      "SalesData2021.xlsx"
+    ]
+  },
+  {
+    "id": "002",
+    "title": "Sales & Customer Analytics Dashboard",
+    "category": "Power BI",
+    "tools": [
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Data Modeling"
+    ],
+    "summary": "Interactive Power BI dashboard analyzing sales performance, profitability and customer purchasing trends.",
+    "details": [
+      "Cleaned and transformed data using Power Query and established relationships between sales and customer tables.",
+      "Created DAX measures and KPI cards for sales, profit, orders and quantity, with seven interactive visualizations covering products, payment methods, channels and regions."
+    ],
+    "repo": "https://github.com/devanshudwivedi619/Sales-Customer-Analytics-Dashboard",
+    "preview": "https://raw.githubusercontent.com/devanshudwivedi619/Sales-Customer-Analytics-Dashboard/main/Dashboard%20Preview.png",
+    "evidence": [
+      "Dashboard Preview.png",
+      "Total Sales.png",
+      "Total Profit.png",
+      "Total Orders.png",
+      "Total Quantity.png",
+      "Profit By Category.png",
+      "Payment Method Split.png",
+      "Sales By Sales Channel.png",
+      "Sales By State.png",
+      "Top Product By Sales.png",
+      "Total Sales By Subcategory.png",
+      "Order Status Breakdown.png"
+    ]
+  },
+  {
+    "id": "003",
+    "title": "Hotel Booking Demand Analysis",
+    "category": "Python / EDA",
+    "tools": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn",
+      "EDA"
+    ],
+    "summary": "Exploratory analysis of 119,390 hotel booking records to understand booking demand, cancellations, guest behaviour and room-rate trends.",
+    "details": [
+      "Removed 31,994 exact duplicate records, handled missing values and created analysis-ready fields.",
+      "Built 14 visualizations covering hotel type, lead time, cancellations, monthly arrivals, market segments, distribution channels, ADR, country mix, special requests, stay duration and estimated lodging revenue."
+    ],
+    "repo": "https://github.com/devanshudwivedi619/hotel-booking-demand-analysis",
+    "notebook": "https://github.com/devanshudwivedi619/hotel-booking-demand-analysis/blob/main/Hotel_Booking_Demand_Analysis_Best_Version.ipynb",
+    "metrics": {
+      "originalRecords": 119390,
+      "duplicatesRemoved": 31994,
+      "cleanedBookings": 87396,
+      "canceledBookings": 24025,
+      "cancellationRate": 27.49,
+      "averageLeadTimeDays": 79.89,
+      "medianLeadTimeDays": 49,
+      "visualizations": 14,
+      "cityHotelBookings": 53428,
+      "cityHotelCancellationRate": 30.04,
+      "resortHotelCancellationRate": 23.48,
+      "busiestMonth": "August",
+      "busiestMonthBookings": 11257,
+      "lowestMonth": "January",
+      "lowestMonthBookings": 4693,
+      "largestMarketSegment": "Online TA",
+      "onlineTABookings": 51618,
+      "leadingDistributionChannel": "TA/TO",
+      "taToBookings": 69141,
+      "cityHotelAverageADR": 110.99,
+      "resortHotelAverageStayNights": 4.39,
+      "cityHotelAverageStayNights": 3.15
+    },
+    "caveats": [
+      "Estimated lodging revenue is ADR × nights for completed Check-Out bookings; it excludes taxes, fees, refunds, food and beverage, and other revenue.",
+      "ADR is a nightly rate, not total revenue or profit.",
+      "Monthly booking totals combine all available years and are not year-over-year comparisons.",
+      "The dataset is historical."
+    ]
+  }
+]

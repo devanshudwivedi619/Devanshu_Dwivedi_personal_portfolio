@@ -1,0 +1,63 @@
+{
+  "name": "Devanshu Dwivedi",
+  "role": "Data Analyst",
+  "location": "Satna, Madhya Pradesh, India",
+  "email": "devanshudwivedi619@gmail.com",
+  "phone": "+91 8827847289",
+  "github": "https://github.com/devanshudwivedi619",
+  "linkedin": "https://www.linkedin.com/in/devanshu-dwivedi-403783371/",
+  "summary": "Results-driven Data Analyst with strong expertise in Advanced Excel, SQL, Python and Power BI. Skilled in data cleaning, data transformation, exploratory data analysis, KPI reporting and interactive dashboard development. Adept at converting raw data into accurate, actionable insights that support data-driven decision-making. Detail-oriented, analytical and collaborative.",
+  "education": [
+    {
+      "qualification": "B.Tech, Computer Science",
+      "institution": "Vindhya Institute of Technology & Science, Satna",
+      "period": "2020–2024",
+      "result": "CGPA 7.06"
+    },
+    {
+      "qualification": "Class XII",
+      "institution": "Saraswati Higher Secondary School, Satna (M.P.)",
+      "result": "59%"
+    },
+    {
+      "qualification": "Class X",
+      "institution": "Saraswati Higher Secondary School, Satna (M.P.)",
+      "result": "80%"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Graduate Trainee Engineer – Robotics",
+      "company": "GyanBox Digital, Pune",
+      "start": "10 December 2025",
+      "end": "12 July 2026",
+      "certificateDate": "12 July 2026",
+      "responsibilities": [
+        "Assisting in Robotics Research & Development activities.",
+        "Managing operational records and project documentation.",
+        "Managing and maintaining company data with accuracy.",
+        "Data entry, data verification, and report preparation.",
+        "Organizing and updating digital records and documentation.",
+        "Preparing project reports and maintaining technical documentation.",
+        "Designing presentations, certificates, posters, and other digital creatives using Canva.",
+        "Supporting administrative and operational tasks.",
+        "Coordinating with team members to ensure smooth execution of assigned work.",
+        "Maintaining confidentiality and accuracy of organizational information."
+      ],
+      "performance": "Good"
+    },
+    {
+      "role": "Data Analytics Intern",
+      "company": "iStudio (Internship Program)",
+      "start": "12 June 2025",
+      "end": "15 October 2025",
+      "certificateDate": "15 October 2025",
+      "responsibilities": [
+        "Cleaned and transformed business datasets in Excel.",
+        "Wrote SQL queries to extract and analyze data.",
+        "Built Power BI dashboards.",
+        "Completed an E-Commerce Sales Analysis project on customer behavior."
+      ]
+    }
+  ]
+}
