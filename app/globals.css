@@ -90,3 +90,10 @@ a,button{cursor:none}
 }
 @media(max-width:520px){.particle-scene{height:260px;bottom:55px}.hero{min-height:870px}}
 @media(prefers-reduced-motion:reduce){.aurora-orb,.boot-screen:after{animation:none!important}.custom-cursor{display:none}}
+
+
+.globe-skill-labels{position:absolute;inset:20% 0 18% 0;pointer-events:none}
+.globe-skill-labels span{position:absolute;padding:7px 10px;border:1px solid rgba(69,215,244,.34);background:rgba(5,17,24,.58);backdrop-filter:blur(10px);color:#b9f5ff;font:8px 'Space Grotesk';letter-spacing:.16em;border-radius:3px;box-shadow:0 0 20px rgba(69,215,244,.08);animation:label-float 5s ease-in-out infinite}
+.globe-skill-labels span:nth-child(1){top:4%;left:42%}.globe-skill-labels span:nth-child(2){top:26%;right:7%;animation-delay:-1s}.globe-skill-labels span:nth-child(3){bottom:20%;right:12%;animation-delay:-2s}.globe-skill-labels span:nth-child(4){bottom:1%;left:38%;animation-delay:-3s}.globe-skill-labels span:nth-child(5){top:28%;left:10%;animation-delay:-1.5s}.globe-skill-labels span:nth-child(6){bottom:24%;left:8%;animation-delay:-2.5s}
+@keyframes label-float{0%,100%{transform:translateY(0);opacity:.72}50%{transform:translateY(-8px);opacity:1}}
+@media(max-width:760px){.globe-skill-labels{inset:5% 0 8% 0;transform:scale(.8)}}
