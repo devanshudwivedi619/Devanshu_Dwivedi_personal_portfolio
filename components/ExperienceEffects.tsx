@@ -82,6 +82,8 @@ export default function ExperienceEffects() {
       <div className="boot-corners">DD / 001 · PORTFOLIO INTERFACE · 2026</div>
     </motion.div>}
     <div className="custom-cursor" aria-hidden="true"><span/></div>
+    <div className="pointer-aura" aria-hidden="true"/>
+    <svg className="fx-defs" aria-hidden="true"><filter id="image-distortion"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" dur="5s" values=".012 .035;.018 .05;.012 .035" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
     <div className="noise-overlay" aria-hidden="true"/>
     <div className="aurora-layer" aria-hidden="true"><i className="aurora-orb orb-a"/><i className="aurora-orb orb-b"/></div>
     <div className="hud-readout hud-top" aria-hidden="true">SYS.ONLINE <span>●</span>  DATA // 001</div>
