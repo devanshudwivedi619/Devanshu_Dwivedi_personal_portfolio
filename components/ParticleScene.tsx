@@ -3,7 +3,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Bloom, EffectComposer } from "@react-three/postprocessing";
+import { Bloom, ChromaticAberration, EffectComposer } from "@react-three/postprocessing";
 
 const labels=["SQL","EXCEL","POWER BI","PYTHON","AWS","PYSPARK"];
 
@@ -55,7 +55,7 @@ function Globe() {
 
 export default function ParticleScene(){
   return <div className="particle-scene" aria-label="Interactive 3D analytics technology globe">
-    <Canvas camera={{position:[0,0,6.2],fov:48}} dpr={typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches ? 1 : [1,1.25]} gl={{alpha:true,antialias:true}}><ambientLight intensity={.6}/><Globe/><EffectComposer multisampling={0}><Bloom intensity={1.05} luminanceThreshold={.12} luminanceSmoothing={.9} mipmapBlur/></EffectComposer></Canvas>
+    <Canvas camera={{position:[0,0,6.2],fov:48}} dpr={typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches ? 1 : [1,1.25]} gl={{alpha:true,antialias:true}}><ambientLight intensity={.6}/><Globe/><EffectComposer multisampling={0}><Bloom intensity={1.05} luminanceThreshold={.12} luminanceSmoothing={.9} mipmapBlur/><ChromaticAberration offset={new THREE.Vector2(.00035,.00035)} /></EffectComposer></Canvas>
     <div className="globe-caption"><span>INTERACTIVE DATA SPHERE</span><b>06 CORE TECHNOLOGIES</b></div>
     <div className="globe-skill-labels" aria-hidden="true"><span>SQL</span><span>EXCEL</span><span>POWER BI</span><span>PYTHON</span><span>AWS</span><span>PYSPARK</span></div>
     <div className="globe-coordinates">X 045.21 / Y 092.08<br/>ORBITAL SYSTEM · ACTIVE</div>
