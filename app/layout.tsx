@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Devanshu Dwivedi | Data Analyst",
-  description: "Data Analyst portfolio — Python, SQL, Power BI, Excel and business intelligence projects.",
-  metadataBase: new URL("https://devanshudwivedi619.github.io"),
+  title: "Devanshu Dwivedi | Data Analyst & MIS Reporting",
+  description: "Data Analyst portfolio featuring Excel, SQL, Power BI, Python, MIS reporting, business intelligence and operational analytics projects.",
   openGraph: {
     title: "Devanshu Dwivedi | Data Analyst",
-    description: "Transforming raw data into meaningful insights and intelligent business decisions.",
+    description: "MIS reporting, data validation and business intelligence dashboards built with Excel, SQL, Python and Power BI.",
     type: "website"
   },
-  icons: { icon: "/Devanshu_Dwivedi_personal_portfolio/icon.svg" },
+  icons: { icon: "/icon.svg" },
   robots: { index: true, follow: true }
 };
 
