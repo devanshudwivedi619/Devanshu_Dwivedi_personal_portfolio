@@ -1,30 +1,57 @@
 "use client";
+
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
-function Particles() {
-  const ref=useRef<THREE.Points>(null);
-  const positions=useMemo(()=>{
-    const a=new Float32Array(480*3);
-    for(let i=0;i<480;i++){
-      a[i*3]=(Math.random()-.5)*12;
-      a[i*3+1]=(Math.random()-.5)*7;
-      a[i*3+2]=(Math.random()-.5)*4;
-    }
-    return a;
-  },[]);
+const labels=["SQL","EXCEL","POWER BI","PYTHON","AWS","PYSPARK"];
+
+function Globe() {
+  const group=useRef<THREE.Group>(null);
+  const core=useRef<THREE.Mesh>(null);
+  const nodes=useMemo(()=>Array.from({length:labels.length},(_,i)=>{
+    const phi=Math.acos(-1+2*(i+.5)/labels.length);
+    const theta=Math.PI*(1+Math.sqrt(5))*i;
+    return new THREE.Vector3(Math.cos(theta)*Math.sin(phi),Math.sin(theta)*Math.sin(phi),Math.cos(phi)).multiplyScalar(1.72);
+  }),[]);
   useFrame((state,delta)=>{
-    if(ref.current){
-      ref.current.rotation.y+=delta*.025;
-      ref.current.rotation.x=Math.sin(state.clock.elapsedTime*.12)*.06;
+    if(group.current){
+      group.current.rotation.y+=delta*.075;
+      group.current.rotation.x=state.pointer.y*.12;
+      group.current.rotation.z=-state.pointer.x*.08;
     }
+    if(core.current) core.current.rotation.y-=delta*.12;
   });
-  return <points ref={ref}>
-    <bufferGeometry><bufferAttribute attach="attributes-position" args={[positions,3]}/></bufferGeometry>
-    <pointsMaterial color="#45D7F4" size={0.018} transparent opacity={0.68} sizeAttenuation depthWrite={false}/>
-  </points>;
+  return <group ref={group}>
+    <mesh ref={core}>
+      <icosahedronGeometry args={[1.38,2]}/>
+      <meshBasicMaterial color="#45d7f4" wireframe transparent opacity={.34}/>
+    </mesh>
+    <mesh scale={1.04}>
+      <icosahedronGeometry args={[1.38,1]}/>
+      <meshBasicMaterial color="#45d7f4" wireframe transparent opacity={.12}/>
+    </mesh>
+    <mesh rotation={[Math.PI/2,.25,0]} scale={[1.85,1.85,.018]}>
+      <torusGeometry args={[1,.006,8,160]}/>
+      <meshBasicMaterial color="#45d7f4" transparent opacity={.65}/>
+    </mesh>
+    {nodes.map((p,i)=><group key={labels[i]} position={p.toArray()}>
+      <mesh><sphereGeometry args={[.075,16,16]}/><meshBasicMaterial color="#b9f5ff"/></mesh>
+      <mesh scale={1.9}><sphereGeometry args={[.075,12,12]}/><meshBasicMaterial color="#45d7f4" transparent opacity={.14}/></mesh>
+    </group>)}
+    <points>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[new Float32Array(Array.from({length:600},(_,i)=>i%3===0?(Math.random()-.5)*6:(Math.random()-.5)*5)),3]}/>
+      </bufferGeometry>
+      <pointsMaterial color="#8beaff" size={.012} transparent opacity={.45}/>
+    </points>
+  </group>;
 }
+
 export default function ParticleScene(){
-  return <div className="particle-scene" aria-hidden="true"><Canvas camera={{position:[0,0,6],fov:65}} dpr={[1,1.1]} gl={{alpha:true,antialias:false}}><ambientLight intensity={.5}/><Particles/></Canvas></div>;
+  return <div className="particle-scene" aria-label="Interactive 3D analytics technology globe">
+    <Canvas camera={{position:[0,0,6.2],fov:48}} dpr={[1,1.35]} gl={{alpha:true,antialias:true}}><ambientLight intensity={.6}/><Globe/></Canvas>
+    <div className="globe-caption"><span>INTERACTIVE DATA SPHERE</span><b>06 CORE TECHNOLOGIES</b></div>
+    <div className="globe-coordinates">X 045.21 / Y 092.08<br/>ORBITAL SYSTEM · ACTIVE</div>
+  </div>;
 }
