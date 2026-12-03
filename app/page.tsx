@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone, Download, ExternalLink, Menu, X, Database, BarChart3, FileSpreadsheet, Code2, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Download, ExternalLink, Menu, X, Database, BarChart3, FileSpreadsheet, Code2, Sparkles } from "lucide-react";
 import ReactECharts from "echarts-for-react";
 import profile from "@/content/profile.json";
 import projects from "@/content/projects.json";
@@ -12,26 +12,19 @@ import certificates from "@/content/certifications.json";
 
 const ParticleScene = dynamic(() => import("@/components/ParticleScene"), { ssr: false });
 
-const BASE = "/Devanshu_Dwivedi_personal_portfolio";
-const asset = (path: string) => `${BASE}${path}`;
+const asset = (path: string) => path;
 
 const skills = [
-  {name:"Advanced Excel",group:"Analytics",state:"Proven in projects",desc:"Pivot Tables, Pivot Charts, Slicers, XLOOKUP, VLOOKUP, Power Query and MIS reporting."},
-  {name:"SQL & MySQL",group:"Database",state:"Proven in projects",desc:"Table joins, aggregations and data extraction."},
-  {name:"Python",group:"Programming",state:"Proven in projects",desc:"Python for analysis with Pandas and NumPy."},
-  {name:"Pandas & NumPy",group:"Data analysis",state:"Proven in projects",desc:"Data cleaning, transformation and numerical analysis."},
-  {name:"Power BI",group:"Visualization",state:"Proven in projects",desc:"Interactive dashboards, DAX, Power Query and data modeling."},
-  {name:"Matplotlib & Seaborn",group:"Visualization",state:"Proven in projects",desc:"Exploratory charts and analytical storytelling."},
-  {name:"Git & GitHub",group:"Tools",state:"Proven in projects",desc:"Version control and project documentation."},
-  {name:"Jupyter Notebook",group:"Tools",state:"Proven in projects",desc:"Notebook-based analysis and reproducible exploration."},
-  {name:"Canva",group:"Communication",state:"Proven in projects",desc:"Presentations, certificates, posters and digital creatives."},
-  {name:"Statistics & A/B Testing",group:"Currently learning",state:"Currently learning",desc:"Statistical testing, confidence intervals and experiment design."},
-  {name:"SQL CTEs & Window Functions",group:"Currently learning",state:"Currently learning",desc:"Advanced SQL querying and optimization."},
-  {name:"Forecasting",group:"Currently learning",state:"Currently learning",desc:"Time-series forecasting concepts."},
-  {name:"PySpark",group:"Currently learning",state:"Currently learning",desc:"Distributed data processing."},
-  {name:"AWS",group:"Currently learning",state:"Currently learning",desc:"S3, IAM, EC2 and Lambda fundamentals."},
-  {name:"Excel VBA",group:"Currently learning",state:"Currently learning",desc:"Spreadsheet automation."},
-  {name:"PowerPoint & Word",group:"Currently learning",state:"Currently learning",desc:"Business communication and documentation."}
+  {name:"01 · Excel",group:"Advanced spreadsheet analysis",state:"Proven in projects",desc:"VLOOKUP, XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS, Pivot Tables, Pivot Charts, Power Query, conditional formatting and data validation."},
+  {name:"02 · SQL",group:"Querying & databases",state:"Proven in projects",desc:"SELECT, filtering, GROUP BY, HAVING, sorting, joins, subqueries, CTEs, window functions and indexing fundamentals."},
+  {name:"03 · Statistics & Probability",group:"Analytical foundations",state:"Currently learning",desc:"Mean, median, standard deviation, correlation, regression, probability, hypothesis testing and A/B testing."},
+  {name:"04 · Python",group:"Programming for analytics",state:"Proven in projects",desc:"Pandas, NumPy, Matplotlib, Seaborn and Jupyter Notebook for analysis and visualization."},
+  {name:"05 · Data Cleaning & EDA",group:"Data preparation",state:"Proven in projects",desc:"Missing values, duplicates, outliers, preprocessing, exploratory analysis and trend identification."},
+  {name:"06 · Power BI",group:"Business intelligence",state:"Proven in projects",desc:"Power Query, DAX, data modeling, interactive dashboards and data storytelling."},
+  {name:"07 · Data Modeling & KPI",group:"Business metrics",state:"Proven in projects",desc:"Relationships, measures, KPI definition, performance tracking and forecasting fundamentals."},
+  {name:"08 · Git & GitHub",group:"Version control",state:"Proven in projects",desc:"Repository management, version control, documentation and project portfolio."},
+  {name:"09 · PySpark",group:"Big data processing",state:"Currently learning",desc:"Spark DataFrames, transformations and Spark SQL fundamentals."},
+  {name:"10 · AWS",group:"Cloud fundamentals",state:"Currently learning",desc:"S3, IAM, EC2 and Lambda fundamentals for analytics workflows."}
 ];
 
 const nav = ["Home","About","Technologies","Projects","Experience","Certifications","Contact"];
@@ -120,10 +113,10 @@ export default function Home() {
         <div className="hero-copy">
           <span className="eyebrow"><i/> AVAILABLE FOR DATA ANALYST OPPORTUNITIES</span>
           <h1>DEVANSHU<br/><em>DWIVEDI.</em></h1>
-          <h2>DATA ANALYST <span> / </span> BUSINESS INTELLIGENCE</h2>
-          <p>Transforming raw data into meaningful insights and intelligent business decisions.</p>
+          <h2>DATA ANALYST <span> / </span> MIS & BUSINESS INTELLIGENCE</h2>
+          <p>I turn operational and business data into reliable reports, clear dashboards and decisions teams can act on.</p>
           <div className="hero-actions"><a className="button-primary" href="#projects">EXPLORE PROJECTS <ArrowUpRight size={16}/></a><a className="button-ghost" href={asset("/assets/Devanshu_Dwivedi_Resume.pdf")} target="_blank">VIEW RESUME <Download size={15}/></a></div>
-          <div className="hero-tech"><span>PYTHON</span><span>SQL</span><span>POWER BI</span><span>EXCEL</span></div>
+          <div className="hero-tech"><span>EXCEL</span><span>SQL</span><span>POWER BI</span><span>PYTHON</span></div>
         </div>
         <div className="hero-portrait-wrap">
           <div className="portrait-orbit orbit-one"/><div className="portrait-orbit orbit-two"/>
@@ -152,11 +145,13 @@ export default function Home() {
       </section>
 
       <section className="projects section-wrap" id="projects">
-        <SectionTitle eyebrow="04 / SELECTED WORK" title="PROJECT INTELLIGENCE LAB" sub="Three portfolio projects backed by repositories, notebooks, dashboards and source files."/>
+        <SectionTitle eyebrow="04 / SELECTED WORK" title="PROJECT INTELLIGENCE LAB" sub="Five selected analytics projects, supported by working repositories, dashboards and documented findings."/>
         <div className="project-list">
           <article className="project-card"><div className="project-visual"><img src="https://raw.githubusercontent.com/devanshudwivedi619/Business-Intelligence-Dashboard/main/dashboard_preview.png" alt="Original Excel business intelligence dashboard preview" loading="lazy"/><span>PROJECT / 001</span></div><div className="project-content"><span className="eyebrow">ADVANCED EXCEL · BUSINESS INTELLIGENCE</span><h3>Business Intelligence<br/>Sales Dashboard</h3><p>Interactive Excel dashboard analyzing sales performance across 2018–2021, including sales, costs, profits and transaction trends across categories, regions, shipping costs and platforms.</p><div className="tag-row">{"Advanced Excel,Pivot Tables,Pivot Charts,Slicers".split(",").map(t=><span key={t}>{t}</span>)}</div><a className="text-link" href="https://github.com/devanshudwivedi619/Business-Intelligence-Dashboard" target="_blank" rel="noreferrer">OPEN REPOSITORY <ArrowUpRight size={15}/></a></div></article>
           <article className="project-card reverse"><div className="project-visual"><img src="https://raw.githubusercontent.com/devanshudwivedi619/Sales-Customer-Analytics-Dashboard/main/Dashboard%20Preview.png" alt="Original Power BI sales and customer analytics dashboard preview" loading="lazy"/><span>PROJECT / 002</span></div><div className="project-content"><span className="eyebrow">POWER BI · CUSTOMER ANALYTICS</span><h3>Sales & Customer<br/>Analytics Dashboard</h3><p>Power Query transformations, sales/customer data modeling, DAX measures and KPI cards for sales, profit, orders and quantity, supported by seven interactive visualizations.</p><div className="tag-row">{"Power BI,DAX,Power Query,Data Modeling".split(",").map(t=><span key={t}>{t}</span>)}</div><a className="text-link" href="https://github.com/devanshudwivedi619/Sales-Customer-Analytics-Dashboard" target="_blank" rel="noreferrer">OPEN REPOSITORY <ArrowUpRight size={15}/></a><div className="mini-gallery">{["Total Sales.png","Total Profit.png","Total Orders.png","Total Quantity.png","Profit By Category.png","Payment Method Split.png","Sales By Sales Channel.png"].map(n=><a key={n} href={`https://raw.githubusercontent.com/devanshudwivedi619/Sales-Customer-Analytics-Dashboard/main/${encodeURIComponent(n).replace(/%2F/g,"/")}`} target="_blank" rel="noreferrer">{n.replace(".png","")} ↗</a>)}</div></div></article>
           <article className="project-card"><div className="project-visual hotel-visual"><div className="hotel-visual-inner"><span>119,390</span><small>ORIGINAL BOOKING RECORDS</small><div className="hotel-bars"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div><span>PROJECT / 003</span></div><div className="project-content"><span className="eyebrow">PYTHON · EXPLORATORY DATA ANALYSIS</span><h3>Hotel Booking<br/>Demand Analysis</h3><p>Analyzed 119,390 records, removed 31,994 exact duplicates, handled missing values and explored booking patterns, cancellation behaviour, seasonal demand, hotel performance and rate trends.</p><div className="tag-row">{"Python,Pandas,NumPy,Matplotlib,Seaborn,EDA".split(",").map(t=><span key={t}>{t}</span>)}</div><a className="text-link" href="https://github.com/devanshudwivedi619/hotel-booking-demand-analysis" target="_blank" rel="noreferrer">OPEN REPOSITORY <ArrowUpRight size={15}/></a><a className="text-link" href="https://github.com/devanshudwivedi619/hotel-booking-demand-analysis/blob/main/Hotel_Booking_Demand_Analysis_Best_Version.ipynb" target="_blank" rel="noreferrer">VIEW NOTEBOOK <ArrowUpRight size={15}/></a></div></article>
+          <article className="project-card reverse"><div className="project-visual"><img src="https://raw.githubusercontent.com/devanshudwivedi619/-HR-Employee-Analytics-Dashboard-Power-BI-/main/Hr%20Employee.png" alt="HR employee analytics dashboard preview" loading="lazy"/><span>PROJECT / 004</span></div><div className="project-content"><span className="eyebrow">POWER BI · HR ANALYTICS</span><h3>HR Employee<br/>Analytics Dashboard</h3><p>Analyzed 1,000+ employee records to explore attrition, department mix, job roles, experience distribution and salary patterns. Built five interactive report views to support workforce planning and retention analysis.</p><div className="tag-row">{"Power BI,DAX,Data Modeling,HR Analytics".split(",").map(t=><span key={t}>{t}</span>)}</div><a className="text-link" href="https://github.com/devanshudwivedi619/-HR-Employee-Analytics-Dashboard-Power-BI-" target="_blank" rel="noreferrer">OPEN REPOSITORY <ArrowUpRight size={15}/></a></div></article>
+          <article className="project-card"><div className="project-visual"><img src="https://raw.githubusercontent.com/devanshudwivedi619/IT-Spend-Asset-Utilization-PowerBI-Dashboard/main/dashboard-overview.png" alt="IT spend and asset utilization dashboard preview" loading="lazy"/><span>PROJECT / 005</span></div><div className="project-content"><span className="eyebrow">POWER BI · IT FINANCE ANALYTICS</span><h3>IT Spend & Asset<br/>Utilization Dashboard</h3><p>Built a cost and license-utilization view covering ₹5.51 Cr in tracked IT spend, 9,025 purchased licenses and 2,778 unused licenses. The report highlights departmental spend, vendor costs, renewal risks and opportunities to reduce waste.</p><div className="tag-row">{"Power BI,DAX,Power Query,KPI Reporting".split(",").map(t=><span key={t}>{t}</span>)}</div><a className="text-link" href="https://github.com/devanshudwivedi619/IT-Spend-Asset-Utilization-PowerBI-Dashboard" target="_blank" rel="noreferrer">OPEN REPOSITORY <ArrowUpRight size={15}/></a></div></article>
         </div>
       </section>
 
@@ -182,7 +177,7 @@ export default function Home() {
 
       <section className="contact section-wrap" id="contact">
         <SectionTitle eyebrow="08 / CONNECTION" title="OPEN A SECURE CHANNEL" sub="For Data Analyst opportunities, collaboration and professional conversations."/>
-        <div className="contact-grid"><div className="contact-details"><a href={`mailto:${profile.email}`}><Mail/><span><small>EMAIL</small>{profile.email}</span><ArrowUpRight/></a><a href={`tel:${profile.phone.replaceAll(" ","")}`}><Phone/><span><small>PHONE</small>{profile.phone}</span><ArrowUpRight/></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin/><span><small>LINKEDIN</small>Connect professionally</span><ArrowUpRight/></a><a href={profile.github} target="_blank" rel="noreferrer"><Github/><span><small>GITHUB</small>Explore repositories</span><ArrowUpRight/></a><div className="location-note"><MapPin size={17}/> {profile.location}</div></div>
+        <div className="contact-grid"><div className="contact-details"><a href={`mailto:${profile.email}`}><Mail/><span><small>EMAIL</small>{profile.email}</span><ArrowUpRight/></a><a href={`tel:${profile.phone.replaceAll(" ","")}`}></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin/><span><small>LINKEDIN</small>Connect professionally</span><ArrowUpRight/></a><a href={profile.github} target="_blank" rel="noreferrer"><Github/><span><small>GITHUB</small>Explore repositories</span><ArrowUpRight/></a><div className="location-note"><MapPin size={17}/> {profile.location}</div></div>
           <form className="contact-form" onSubmit={submitContact}><div className="form-heading"><span>MESSAGE TERMINAL</span><span className="status-live">● READY</span></div><label>Your name<input name="name" required placeholder="Enter your name"/></label><label>Your email<input name="email" type="email" required placeholder="you@example.com"/></label><label>Message<textarea name="message" rows={4} required placeholder="Tell me about the opportunity or project..."/></label><button className="button-primary" disabled={formBusy}>{formBusy?"SENDING...":"SEND MESSAGE"} <ArrowUpRight size={16}/></button>{formState&&<p className="form-state" role="status">{formState}</p>}</form>
         </div>
       </section>
