@@ -17,9 +17,12 @@ function Globe() {
   useFrame((state,delta)=>{
     if(group.current){
       group.current.rotation.y+=delta*.075;
-      group.current.rotation.x=state.pointer.y*.12;
-      group.current.rotation.z=-state.pointer.x*.08;
+      group.current.rotation.x=THREE.MathUtils.lerp(group.current.rotation.x,state.pointer.y*.16,.035);
+      group.current.rotation.z=THREE.MathUtils.lerp(group.current.rotation.z,-state.pointer.x*.11,.035);
     }
+    // Scroll-driven camera drift keeps the hero globe responsive without a heavy model.
+    state.camera.position.y=THREE.MathUtils.lerp(state.camera.position.y,-Math.min(window.scrollY/1800,.65),.025);
+    state.camera.lookAt(0,0,0);
     if(core.current) core.current.rotation.y-=delta*.12;
   });
   return <group ref={group}>
@@ -27,6 +30,7 @@ function Globe() {
       <icosahedronGeometry args={[1.38,2]}/>
       <meshBasicMaterial color="#45d7f4" wireframe transparent opacity={.34}/>
     </mesh>
+    <mesh scale={1.12}><icosahedronGeometry args={[1.38,2]}/><meshBasicMaterial color="#45d7f4" transparent opacity={.035}/></mesh>
     <mesh scale={1.04}>
       <icosahedronGeometry args={[1.38,1]}/>
       <meshBasicMaterial color="#45d7f4" wireframe transparent opacity={.12}/>
