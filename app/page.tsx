@@ -39,19 +39,19 @@ function SectionTitle({eyebrow,title,sub}:{eyebrow:string,title:string,sub?:stri
 function HotelCharts() {
   const cancellation = {
     backgroundColor:"transparent",
-    tooltip:{trigger:"axis",backgroundColor:"#171719",borderColor:"#45D7F4",textStyle:{color:"#fff"}},
+    tooltip:{trigger:"axis",backgroundColor:"#0B202B",borderColor:"#0B6B66",textStyle:{color:"#fff"}},
     grid:{left:48,right:22,top:34,bottom:38},
-    xAxis:{type:"category",data:["City Hotel","Resort Hotel"],axisLabel:{color:"#aaa"},axisLine:{lineStyle:{color:"#444"}}},
-    yAxis:{type:"value",max:40,axisLabel:{color:"#aaa",formatter:"{value}%"},splitLine:{lineStyle:{color:"#29292d"}}},
-    series:[{type:"bar",data:[30.04,23.48],barWidth:48,itemStyle:{borderRadius:[8,8,0,0],color:"#45D7F4"},label:{show:true,position:"top",color:"#fff",formatter:"{c}%"} }]
+    xAxis:{type:"category",data:["City Hotel","Resort Hotel"],axisLabel:{color:"#A9BBC0"},axisLine:{lineStyle:{color:"#36515A"}}},
+    yAxis:{type:"value",max:40,axisLabel:{color:"#A9BBC0",formatter:"{value}%"},splitLine:{lineStyle:{color:"#213B45"}}},
+    series:[{type:"bar",data:[30.04,23.48],barWidth:48,itemStyle:{borderRadius:[8,8,0,0],color:"#0B6B66"},label:{show:true,position:"top",color:"#fff",formatter:"{c}%"} }]
   };
   const hotelMix = {
     backgroundColor:"transparent",
-    tooltip:{trigger:"item",backgroundColor:"#171719",borderColor:"#E11D2E",textStyle:{color:"#fff"}},
-    legend:{bottom:0,textStyle:{color:"#aaa"}},
+    tooltip:{trigger:"item",backgroundColor:"#0B202B",borderColor:"#C7F464",textStyle:{color:"#fff"}},
+    legend:{bottom:0,textStyle:{color:"#A9BBC0"}},
     series:[{type:"pie",radius:["54%","78%"],center:["50%","45%"],label:{show:false},data:[
-      {name:"City Hotel",value:53428,itemStyle:{color:"#45D7F4"}},
-      {name:"Resort Hotel",value:33968,itemStyle:{color:"#777"}}
+      {name:"City Hotel",value:53428,itemStyle:{color:"#0B6B66"}},
+      {name:"Resort Hotel",value:33968,itemStyle:{color:"#8EA2A8"}}
     ]}]
   };
   return <div className="chart-grid">
