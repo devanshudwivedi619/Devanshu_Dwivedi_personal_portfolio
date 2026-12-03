@@ -1,38 +1,43 @@
 # Devanshu Dwivedi — Data Analyst Portfolio
 
-Crimson AI: an immersive, crimson-accented portfolio focused on verified analytics projects and professional evidence.
+A corporate, dark-mode portfolio for analytics, MIS reporting and business intelligence. Built with Next.js 15, React, Tailwind CSS, Framer Motion and a lightweight React Three Fiber particle scene.
 
-## Selected work
-1. Business Intelligence Sales Dashboard — Advanced Excel, Pivot Tables, Pivot Charts and Slicers.
-2. Sales & Customer Analytics Dashboard — Power BI, DAX, Power Query and data modeling.
-3. Hotel Booking Demand Analysis — Python, Pandas, NumPy, Matplotlib and Seaborn.
+## Featured work
+- Business Intelligence Sales Dashboard — Excel, Pivot Tables, Pivot Charts and Slicers.
+- Sales & Customer Analytics Dashboard — Power BI, DAX, Power Query and data modeling.
+- Hotel Booking Demand Analysis — Python, Pandas, NumPy, Matplotlib and Seaborn.
+- HR Employee Analytics Dashboard — Power BI and workforce analytics.
+- IT Spend & Asset Utilization — Power BI, KPI reporting and IT finance analytics.
 
 ## Run locally
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 ```
+Open http://localhost:3000.
 
-## Contact form setup
-1. Create a free access key at https://web3forms.com/.
-2. Enter `devanshudwivedi619@gmail.com` as the receiving email.
-3. Verify the email and copy the generated access key.
-4. Put it in `.env.local` as `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=...`.
-5. For hosted builds, add the same variable to the hosting provider's build environment. Do not commit `.env.local`.
+## Contact form
+1. Create a free access key at https://web3forms.com/ and set the receiving email to devanshudwivedi619@gmail.com.
+2. Create `.env.local` in the project root:
+   ```env
+   NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_access_key
+   ```
+3. Add the same environment variable in Vercel → Project → Settings → Environment Variables.
+4. Redeploy after saving the variable. Do not commit `.env.local`.
 
-The access key is designed to be used by a browser form. Never put private API secrets in client-side code.
-
-## Build
+## Production checks
 ```bash
 npm run typecheck
 npm run build
 ```
 
-The project is configured for static export under `/Devanshu_Dwivedi_personal_portfolio`. GitHub Pages / Actions deployment is not enabled by this repository bundle; owner approval is required first.
+## Deploy to Vercel
+1. Import `devanshudwivedi619/Devanshu_Dwivedi_personal_portfolio` from GitHub in Vercel.
+2. Keep Framework Preset as Next.js and Root Directory as `./`.
+3. Add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` if the contact form should send messages.
+4. Deploy. Vercel will build from the repository's default branch.
 
-## Content updates
-Edit `content/profile.json`, `content/projects.json` and `content/certifications.json`. Replace approved images and documents in `public/assets/`. Keep all public claims supported by project evidence.
+## Content
+Update `content/profile.json`, `content/projects.json` and `content/certifications.json`. Public claims should remain supported by the linked project documentation. Resume and approved images are in `public/assets/`.
 
-## Accessibility and performance
-The site includes responsive layouts, semantic sections, keyboard-usable links and controls, alt text, lazy-loaded project images, a reduced-motion fallback and a reduced particle count. Run Lighthouse on the deployed site before launch.
+The site uses responsive layouts, semantic sections, keyboard-accessible controls, reduced-motion support and lazy-loaded project images. Run Lighthouse on the deployed site before sharing it with recruiters.
