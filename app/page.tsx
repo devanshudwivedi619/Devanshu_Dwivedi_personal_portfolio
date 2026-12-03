@@ -12,7 +12,8 @@ import certificates from "@/content/certifications.json";
 
 const ParticleScene = dynamic(() => import("@/components/ParticleScene"), { ssr: false });
 
-const asset = (path: string) => path;
+const basePath = "/Devanshu_Dwivedi_personal_portfolio";
+const asset = (path: string) => `${basePath}${path}`;
 
 const skills = [
   {name:"01 · Excel",group:"Advanced spreadsheet analysis",state:"Proven in projects",desc:"VLOOKUP, XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS, Pivot Tables, Pivot Charts, Power Query, conditional formatting and data validation."},
