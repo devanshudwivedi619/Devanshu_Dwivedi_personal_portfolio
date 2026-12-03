@@ -39,18 +39,18 @@ function SectionTitle({eyebrow,title,sub}:{eyebrow:string,title:string,sub?:stri
 function HotelCharts() {
   const cancellation = {
     backgroundColor:"transparent",
-    tooltip:{trigger:"axis",backgroundColor:"#171719",borderColor:"#E11D2E",textStyle:{color:"#fff"}},
+    tooltip:{trigger:"axis",backgroundColor:"#171719",borderColor:"#45D7F4",textStyle:{color:"#fff"}},
     grid:{left:48,right:22,top:34,bottom:38},
     xAxis:{type:"category",data:["City Hotel","Resort Hotel"],axisLabel:{color:"#aaa"},axisLine:{lineStyle:{color:"#444"}}},
     yAxis:{type:"value",max:40,axisLabel:{color:"#aaa",formatter:"{value}%"},splitLine:{lineStyle:{color:"#29292d"}}},
-    series:[{type:"bar",data:[30.04,23.48],barWidth:48,itemStyle:{borderRadius:[8,8,0,0],color:"#E11D2E"},label:{show:true,position:"top",color:"#fff",formatter:"{c}%"} }]
+    series:[{type:"bar",data:[30.04,23.48],barWidth:48,itemStyle:{borderRadius:[8,8,0,0],color:"#45D7F4"},label:{show:true,position:"top",color:"#fff",formatter:"{c}%"} }]
   };
   const hotelMix = {
     backgroundColor:"transparent",
     tooltip:{trigger:"item",backgroundColor:"#171719",borderColor:"#E11D2E",textStyle:{color:"#fff"}},
     legend:{bottom:0,textStyle:{color:"#aaa"}},
     series:[{type:"pie",radius:["54%","78%"],center:["50%","45%"],label:{show:false},data:[
-      {name:"City Hotel",value:53428,itemStyle:{color:"#E11D2E"}},
+      {name:"City Hotel",value:53428,itemStyle:{color:"#45D7F4"}},
       {name:"Resort Hotel",value:33968,itemStyle:{color:"#777"}}
     ]}]
   };
@@ -124,6 +124,8 @@ export default function Home() {
         <a href="#about" className="scroll-cue"><span/> SCROLL TO EXPLORE <ArrowDown size={14}/></a>
         <div className="hero-index">01 — 07</div>
       </section>
+
+      <div className="tech-marquee" aria-label="Analytics toolkit ticker"><div className="marquee-track"><span>EXCEL ✳ SQL ✳ POWER BI ✳ PYTHON ✳ DATA STORYTELLING ✳ AWS ✳ PYSPARK ✳ MIS REPORTING ✳ </span><span aria-hidden="true">EXCEL ✳ SQL ✳ POWER BI ✳ PYTHON ✳ DATA STORYTELLING ✳ AWS ✳ PYSPARK ✳ MIS REPORTING ✳ </span></div></div>
 
       <section className="about section-wrap" id="about">
         <SectionTitle eyebrow="02 / IDENTITY" title="ABOUT THE ANALYST" sub="A detail-oriented analyst focused on turning business data into clear, actionable information."/>
