@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import ExperienceEffects from "@/components/ExperienceEffects";
+import TextScramble from "@/components/TextScramble";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Download, ExternalLink, Menu, X, Database, BarChart3, FileSpreadsheet, Code2, Sparkles } from "lucide-react";
 import ReactECharts from "echarts-for-react";
 import profile from "@/content/profile.json";
@@ -107,7 +108,7 @@ export default function Home() {
         <ParticleScene/>
         <div className="hero-copy">
           <span className="eyebrow"><i/> AVAILABLE FOR DATA ANALYST OPPORTUNITIES</span>
-          <h1>DEVANSHU<br/><em>DWIVEDI.</em></h1>
+          <h1 className="hero-name"><TextScramble text="DEVANSHU" /><br/><em><TextScramble text="DWIVEDI." /></em></h1>
           <h2>DATA ANALYST <span> / </span> MIS & BUSINESS INTELLIGENCE</h2>
           <p>I turn operational and business data into reliable reports, clear dashboards and decisions teams can act on.</p>
           <div className="hero-actions"><a className="button-primary" href="#projects">EXPLORE PROJECTS <ArrowUpRight size={16}/></a><a className="button-ghost" href={asset("/assets/Devanshu_Dwivedi_Resume.pdf")} target="_blank">VIEW RESUME <Download size={15}/></a></div>
