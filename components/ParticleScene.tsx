@@ -52,6 +52,7 @@ export default function ParticleScene(){
   return <div className="particle-scene" aria-label="Interactive 3D analytics technology globe">
     <Canvas camera={{position:[0,0,6.2],fov:48}} dpr={[1,1.35]} gl={{alpha:true,antialias:true}}><ambientLight intensity={.6}/><Globe/></Canvas>
     <div className="globe-caption"><span>INTERACTIVE DATA SPHERE</span><b>06 CORE TECHNOLOGIES</b></div>
+    <div className="globe-skill-labels" aria-hidden="true"><span>SQL</span><span>EXCEL</span><span>POWER BI</span><span>PYTHON</span><span>AWS</span><span>PYSPARK</span></div>
     <div className="globe-coordinates">X 045.21 / Y 092.08<br/>ORBITAL SYSTEM · ACTIVE</div>
   </div>;
 }
