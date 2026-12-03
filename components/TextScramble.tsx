@@ -20,5 +20,5 @@ export default function TextScramble({text}:{text:string}){
     },34);
   };
   useEffect(()=>()=>{if(timer.current)clearInterval(timer.current);},[]);
-  return <span className="scramble-text" onMouseEnter={run} aria-label={text}>{value}</span>;
+  return <span className="scramble-text" onMouseEnter={run} aria-label={text}>{value.split("").map((char,index)=><span className="scramble-char" key={index}>{char===" "?"\u00a0":char}</span>)}</span>;
 }
