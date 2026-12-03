@@ -109,3 +109,10 @@ body:after{content:"";position:fixed;inset:0;z-index:79;pointer-events:none;opac
 .identity-card,.skill-module,.project-card,.chart-card,.timeline-body,.education-card,.cert-card,.contact-form{isolation:isolate}
 @media(max-width:760px){.hero:after{inset:12px 4vw}.hero-copy,.hero-portrait-wrap{will-change:auto}}
 @media(prefers-reduced-motion:reduce){body:after{display:none}.hero:after{display:none}}
+
+.pointer-aura{position:fixed;inset:0;z-index:78;pointer-events:none;background:radial-gradient(260px circle at var(--pointer-x) var(--pointer-y),rgba(69,215,244,.075),transparent 72%);mix-blend-mode:screen;opacity:.75}
+.fx-defs{position:absolute;width:0;height:0;overflow:hidden}
+.project-card:hover .project-visual>img{filter:url(#image-distortion) drop-shadow(2px 0 rgba(69,215,244,.25)) drop-shadow(-2px 0 rgba(255,255,255,.08))}
+.hero-portrait-wrap{transform-style:preserve-3d}.portrait-frame{transform:translateZ(12px)}
+@media(max-width:760px){.pointer-aura{display:none}}
+@media(prefers-reduced-motion:reduce){.pointer-aura{display:none}}
