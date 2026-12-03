@@ -29,26 +29,26 @@ function Globe() {
   return <group ref={group}>
     <mesh ref={core}>
       <icosahedronGeometry args={[1.38,2]}/>
-      <meshBasicMaterial color="#45d7f4" wireframe transparent opacity={.34}/>
+      <meshBasicMaterial color="#0B6B66" wireframe transparent opacity={.34}/>
     </mesh>
-    <mesh scale={1.12}><icosahedronGeometry args={[1.38,2]}/><meshBasicMaterial color="#45d7f4" transparent opacity={.035}/></mesh>
+    <mesh scale={1.12}><icosahedronGeometry args={[1.38,2]}/><meshBasicMaterial color="#0B6B66" transparent opacity={.035}/></mesh>
     <mesh scale={1.04}>
       <icosahedronGeometry args={[1.38,1]}/>
-      <meshBasicMaterial color="#45d7f4" wireframe transparent opacity={.12}/>
+      <meshBasicMaterial color="#0B6B66" wireframe transparent opacity={.12}/>
     </mesh>
     <mesh rotation={[Math.PI/2,.25,0]} scale={[1.85,1.85,.018]}>
       <torusGeometry args={[1,.006,8,160]}/>
-      <meshBasicMaterial color="#45d7f4" transparent opacity={.65}/>
+      <meshBasicMaterial color="#0B6B66" transparent opacity={.65}/>
     </mesh>
     {nodes.map((p,i)=><group key={labels[i]} position={p.toArray()}>
-      <mesh><sphereGeometry args={[.075,16,16]}/><meshBasicMaterial color="#b9f5ff"/></mesh>
-      <mesh scale={1.9}><sphereGeometry args={[.075,12,12]}/><meshBasicMaterial color="#45d7f4" transparent opacity={.14}/></mesh>
+      <mesh><sphereGeometry args={[.075,16,16]}/><meshBasicMaterial color="#E8EEF0"/></mesh>
+      <mesh scale={1.9}><sphereGeometry args={[.075,12,12]}/><meshBasicMaterial color="#0B6B66" transparent opacity={.14}/></mesh>
     </group>)}
     <points>
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[new Float32Array(Array.from({length:600},(_,i)=>i%3===0?(Math.random()-.5)*6:(Math.random()-.5)*5)),3]}/>
       </bufferGeometry>
-      <pointsMaterial color="#8beaff" size={.012} transparent opacity={.45}/>
+      <pointsMaterial color="#C7F464" size={.012} transparent opacity={.45}/>
     </points>
   </group>;
 }
