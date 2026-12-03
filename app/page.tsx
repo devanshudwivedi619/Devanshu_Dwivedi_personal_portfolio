@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
+import ExperienceEffects from "@/components/ExperienceEffects";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Download, ExternalLink, Menu, X, Database, BarChart3, FileSpreadsheet, Code2, Sparkles } from "lucide-react";
 import ReactECharts from "echarts-for-react";
 import profile from "@/content/profile.json";
@@ -61,7 +62,6 @@ function HotelCharts() {
 export default function Home() {
   const [menuOpen,setMenuOpen] = useState(false);
   const [active,setActive] = useState("Home");
-  const [intro,setIntro] = useState(true);
   const [formState,setFormState] = useState("");
   const [formBusy,setFormBusy] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -72,12 +72,6 @@ export default function Home() {
     nav.forEach(n => {const el=document.getElementById(n.toLowerCase()); if(el) observer.observe(el);});
     return () => observer.disconnect();
   },[]);
-
-  useEffect(() => {
-    if(reduceMotion) setIntro(false);
-    const timer = window.setTimeout(()=>setIntro(false), 1800);
-    return ()=>window.clearTimeout(timer);
-  },[reduceMotion]);
 
   async function submitContact(e:FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -99,7 +93,7 @@ export default function Home() {
   }
 
   return <>
-    {intro && <motion.div className="intro-screen" initial={{opacity:1}} animate={{opacity:0}} transition={{duration:1.15,delay:.35}} onAnimationComplete={()=>setIntro(false)}><div className="scanline"/><span>INITIALIZING DATA INTELLIGENCE SYSTEM</span><strong>DD / 001</strong><button className="skip-intro" onClick={()=>setIntro(false)}>SKIP INTRO ↗</button></motion.div>}
+    <ExperienceEffects />
     <header className="site-header">
       <a className="brand" href="#home"><span className="brand-mark">D<span>.</span></span><span>DEVANSHU DWIVEDI<small>DATA ANALYST</small></span></a>
       <nav className={menuOpen?"nav-links open":"nav-links"} aria-label="Main navigation">{nav.map(n=><a key={n} className={active===n.toLowerCase()?"active":""} href={`#${n.toLowerCase()}`} onClick={()=>setMenuOpen(false)}>{n}</a>)}</nav>
