@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description: "MIS reporting, data validation and business intelligence dashboards built with Excel, SQL, Python and Power BI.",
     type: "website"
   },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/Devanshu_Dwivedi_personal_portfolio/icon.svg" },
   robots: { index: true, follow: true }
 };
 
