@@ -97,3 +97,15 @@ a,button{cursor:none}
 .globe-skill-labels span:nth-child(1){top:4%;left:42%}.globe-skill-labels span:nth-child(2){top:26%;right:7%;animation-delay:-1s}.globe-skill-labels span:nth-child(3){bottom:20%;right:12%;animation-delay:-2s}.globe-skill-labels span:nth-child(4){bottom:1%;left:38%;animation-delay:-3s}.globe-skill-labels span:nth-child(5){top:28%;left:10%;animation-delay:-1.5s}.globe-skill-labels span:nth-child(6){bottom:24%;left:8%;animation-delay:-2.5s}
 @keyframes label-float{0%,100%{transform:translateY(0);opacity:.72}50%{transform:translateY(-8px);opacity:1}}
 @media(max-width:760px){.globe-skill-labels{inset:5% 0 8% 0;transform:scale(.8)}}
+
+
+/* V2 finishing pass: kinetic type, HUD corners, scanlines and layered parallax */
+body:after{content:"";position:fixed;inset:0;z-index:79;pointer-events:none;opacity:.09;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(150,230,245,.08) 4px,transparent 5px)}
+.hero:after{content:"";position:absolute;inset:24px 8vw;pointer-events:none;border:1px solid rgba(69,215,244,.07);clip-path:polygon(0 0,34px 0,34px 1px,calc(100% - 34px) 1px,calc(100% - 34px) 0,100% 0,100% 34px,calc(100% - 1px) 34px,calc(100% - 1px) calc(100% - 34px),100% calc(100% - 34px),100% 100%,calc(100% - 34px) 100%,calc(100% - 34px) calc(100% - 1px),34px calc(100% - 1px),34px 100%,0 100%,0 calc(100% - 34px),1px calc(100% - 34px),1px 34px,0 34px)}
+.hero-name{position:relative;isolation:isolate}.hero-name em{display:inline-block}.scramble-text{display:inline-block;white-space:pre;transition:text-shadow .25s}.scramble-text:hover{text-shadow:0 0 18px rgba(69,215,244,.65)}
+.hero-copy,.hero-portrait-wrap{will-change:transform}.section-wrap{scroll-margin-top:88px}
+.header-cta:hover,.text-link:hover{color:#b9f5ff;text-shadow:0 0 14px rgba(69,215,244,.5)}
+.button-primary:active,.button-ghost:active{transform:scale(.97)}
+.identity-card,.skill-module,.project-card,.chart-card,.timeline-body,.education-card,.cert-card,.contact-form{isolation:isolate}
+@media(max-width:760px){.hero:after{inset:12px 4vw}.hero-copy,.hero-portrait-wrap{will-change:auto}}
+@media(prefers-reduced-motion:reduce){body:after{display:none}.hero:after{display:none}}
