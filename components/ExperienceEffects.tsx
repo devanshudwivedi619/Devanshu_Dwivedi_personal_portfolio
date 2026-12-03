@@ -43,6 +43,8 @@ export default function ExperienceEffects() {
       });
       gsap.to(".aurora-orb.orb-a",{x:55,y:35,duration:12,repeat:-1,yoyo:true,ease:"sine.inOut"});
       gsap.to(".aurora-orb.orb-b",{x:-45,y:-25,duration:15,repeat:-1,yoyo:true,ease:"sine.inOut"});
+      gsap.to(".hero-portrait-wrap",{y:85,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+      gsap.to(".hero-grid-bg",{y:110,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
     });
     const cursor=document.querySelector<HTMLElement>(".custom-cursor");
     const move=(e:MouseEvent)=>{
